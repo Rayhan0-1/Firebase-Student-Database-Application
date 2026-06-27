@@ -1,16 +1,79 @@
-# module24livetest
+# Student Firebase Database App
 
-A new Flutter project.
+A Flutter application that stores and displays student information in real time using Firebase Cloud Firestore.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- Add students with Name, Roll Number, and Department
+- Data is saved to Firebase Cloud Firestore
+- Student list updates in real time using StreamBuilder
+- TextFields clear automatically after saving
+- Success and error messages displayed via SnackBar
+- Clean and organized Material 3 UI
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Project Structure
+
+```
+lib/
+├── main.dart              → App entry point and Firebase initialization
+├── firebase_options.dart  → Auto-generated Firebase configuration
+├── home_screen.dart       → Main UI screen with form and student list
+├── student_model.dart     → Student data model (name, roll, department)
+└── firestore_service.dart → Firestore read and write operations
+```
+
+---
+
+## Tech Stack
+
+- **Framework:** Flutter (Dart)
+- **Database:** Firebase Cloud Firestore
+- **State Management:** StatefulWidget + StreamBuilder
+
+---
+
+## Firestore Structure
+
+**Collection:** `students`
+
+```json
+{
+  "name": "Rayhan Ahmed Shourov",
+  "roll": "222115097",
+  "department": "Computer Science & Engineering"
+}
+```
+
+---
+
+## Setup Instructions
+
+### Step 1: Install dependencies
+```bash
+flutter pub get
+```
+
+### Step 2: Configure Firebase
+```bash
+dart pub global activate flutterfire_cli
+firebase login
+flutterfire configure
+```
+
+### Step 3: Run the app
+```bash
+flutter run
+```
+
+---
+
+## Dependencies
+
+```yaml
+firebase_core: ^3.1.0
+cloud_firestore: ^5.1.0
+```
